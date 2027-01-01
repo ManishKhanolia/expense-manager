@@ -157,8 +157,8 @@ window.sync={
   get expired(){return sync.ready&&!user&&flagged()},
   need(m){if(user&&exp&&m<want){want=m;listen()}},
   async signIn(){if(!auth)throw{say:'Could not reach Google. Check your internet and refresh the page.'};
-    try{await A.signInWithPopup(auth,provider)}catch(e){const c=e?.code||'';if(/popup-closed|cancelled-popup/.test(c))throw{say:'Sign-in was closed before it finished.'};
-      throw{say:c==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.':c==='auth/unauthorized-domain'?'This web address is not in the Authorised domains list in Firebase.':c==='auth/operation-not-allowed'?'Google sign-in is not switched on in Firebase.':c==='auth/network-request-failed'||c==='auth/internal-error'?'Could not reach Google. Check your internet, or turn off Brave Shields for this page.':'Could not sign in. '+c}}},
+    try{await A.signInWithPopup(auth,provider)}catch(e){console.error('Google sign-in:',e);if(auth.currentUser){flag(true);location.reload();return}const c=e?.code||'';if(/popup-closed|cancelled-popup/.test(c))throw{say:'Sign-in was closed before it finished.'};
+      throw{say:c==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.':c==='auth/unauthorized-domain'?'This web address is not in the Authorised domains list in Firebase.':c==='auth/operation-not-allowed'?'Google sign-in is not switched on in Firebase.':c==='auth/network-request-failed'||c==='auth/internal-error'?'Could not reach Google. Check your internet, or turn off Brave Shields for this page.':'Could not sign in. '+(c||`${e?.name||'Error'}: ${e?.message||e}`).slice(0,160)}}},
   async signOut(){if(sync.pending&&!await Promise.race([F.waitForPendingWrites(fs).then(()=>true),wait(6000,false)]))throw{say:'Some entries are not saved online yet. Connect to the internet first.'};
     leaving=true;await A.signOut(auth);flag(false);try{await F.terminate(fs);await F.clearIndexedDbPersistence(fs)}catch{}location.reload()},
   // Copies this browser's entries into the account. Anything already online is left as it is.
