@@ -34,7 +34,7 @@ h1 button::after{content:"";flex:none;width:8px;height:8px;border:solid;border-w
 </style>
 <header id="hd"><div class="wrap">
 <div class="top"><h1><button id="sw" aria-haspopup="dialog">Expense manager</button></h1><button class="line" id="openLim" disabled>Set limit</button></div>
-<div id="mnav"><button id="prev" aria-label="Previous month">‹</button><b id="mon"></b><button id="next" aria-label="Next month">›</button></div>
+<p id="net" role="status" style="font-size:14px;font-weight:600" hidden></p><div id="mnav"><button id="prev" aria-label="Previous month">‹</button><b id="mon"></b><button id="next" aria-label="Next month">›</button></div>
 <div id="hero"><p id="lab">Loading your expenses</p><p id="big">&nbsp;</p><div class="bar" id="hbar"><i id="hfill" style="width:0"></i></div><div class="sum"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div></div>
 </div>
 <div id="scene" aria-hidden="true"><i id="sun" style="left:20%;bottom:62px"></i>
@@ -62,13 +62,13 @@ main{padding:0 16px}main.wrap{max-width:1192px}.cols,.quick{display:grid;gap:16p
 .filt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.filt input{grid-column:1/-1}#v-history{padding-top:16px}
 </style>
 <main class="wrap">
-<div id="v-home"><div id="home1"><section><label for="ql"><h2>Add quickly</h2></label><form id="qf" novalidate style="grid-template-columns:none"><input id="ql" autocomplete="off" enterkeyhint="done" placeholder="chai 20"><button class="main" id="qs">Add</button></form><div id="qp" role="status"></div></section></div><div class="tiles" id="tiles"></div><div id="due"></div><div class="quick" id="againW" hidden><section id="again"><h2>Add again</h2><p class="soft">Tap one to add it for today.</p><div id="ag"></div></section></div><div class="cols"><section><h2>Spending by category</h2><div id="cats"></div></section><section><div class="top"><h2>Recent</h2><button class="line" id="all">See all</button></div><div id="recent"></div></section></div></div>
+<div id="v-home"><div class="quick" id="clW" hidden><section><h2 id="clH"></h2><p class="soft" id="clT"></p><div class="acts" style="margin-top:12px"><button class="main" id="clB"></button><button class="line" id="clX">Not now</button></div></section></div><div id="home1"><section><label for="ql"><h2>Add quickly</h2></label><form id="qf" novalidate style="grid-template-columns:none"><input id="ql" autocomplete="off" enterkeyhint="done" placeholder="chai 20"><button class="main" id="qs">Add</button></form><div id="qp" role="status"></div></section></div><div class="tiles" id="tiles"></div><div id="due"></div><div class="quick" id="againW" hidden><section id="again"><h2>Add again</h2><p class="soft">Tap one to add it for today.</p><div id="ag"></div></section></div><div class="cols"><section><h2>Spending by category</h2><div id="cats"></div></section><section><div class="top"><h2>Recent</h2><button class="line" id="all">See all</button></div><div id="recent"></div></section></div></div>
 <div id="v-history" hidden><section><h2>History</h2><div class="filt" style="margin-top:14px"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><select id="fc" aria-label="Category"></select><select id="fp" aria-label="Period"><option value="m">This month</option><option value="a">All time</option></select></div><div class="top" style="margin-top:12px"><b id="ht"></b><button class="line" id="csv" hidden>Save for Excel</button></div><div id="rows"></div></section></div>
 <div id="v-reports" hidden><div class="quick"><section id="sm"></section></div><div class="figs" id="figs"></div><div class="cols"><section id="calS"><h2>Daily spending</h2><p class="soft" id="calT"></p><div class="calh" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div class="cal" id="cal"></div><div class="key"><span><i style="box-shadow:inset 0 0 0 2px var(--em)"></i>No spending</span><span><i style="background:color-mix(in srgb,var(--act) 16%,var(--card))"></i>Less</span><span><i style="background:color-mix(in srgb,var(--act) 84%,var(--card))"></i>More</span></div><div id="calD"></div></section><section><h2>Last 6 months</h2><div id="r6"></div></section><section><h2>By category</h2><div id="rc"></div></section><section><h2>How you paid</h2><div id="rp"></div></section><section><h2>Biggest expenses</h2><div id="rb"></div></section></div></div>
 <div id="v-manage" hidden><div class="seg"><button data-t="save">Savings</button><button data-t="udhaar">Udhaar</button><button data-t="set">Settings</button></div>
 <div id="p-save" class="quick"><section><div class="top"><h2>Savings goals</h2><button class="line" data-s="goal">New goal</button></div><p class="soft">Money you add here is not counted as spending.</p><div id="gl"></div></section></div>
 <div id="p-udhaar"><div class="figs" id="uf"></div><div class="quick"><section><div class="top"><h2>Udhaar</h2><button class="line" data-s="udh">New udhaar</button></div><p class="soft">Money you gave or took. It is not counted as spending.</p><div id="ul"></div></section></div></div>
-<div id="p-set" class="cols"><section><div class="top"><h2>Expense books</h2><button class="line" data-s="tracker">New book</button></div><p class="soft">Use a separate book for home, a trip, a wedding or a shop.</p><div id="mt"></div></section><section><div class="top"><h2>Categories</h2><button class="line" data-s="cat">New category</button></div><p class="soft" id="mcn"></p><div id="mc"></div></section><section><div class="top"><h2>Monthly bills</h2><button class="line" data-s="bill">New bill</button></div><p class="soft">Rent, EMI, recharge. You will see them on Home until you mark them paid.</p><div id="mb"></div></section><section><h2>Backup</h2><p class="soft">Entries are kept only in this browser. Save a backup often, and use it to move to a new phone.</p><div class="acts" style="margin-top:12px"><button class="line" id="bk">Save backup</button><button class="line" id="rs">Restore backup</button><input type="file" id="rf" accept=".json,application/json" hidden></div></section></div></div>
+<div id="p-set" class="cols"><section><div class="top"><h2>Expense books</h2><button class="line" data-s="tracker">New book</button></div><p class="soft">Use a separate book for home, a trip, a wedding or a shop.</p><div id="mt"></div></section><section><div class="top"><h2>Categories</h2><button class="line" data-s="cat">New category</button></div><p class="soft" id="mcn"></p><div id="mc"></div></section><section><div class="top"><h2>Monthly bills</h2><button class="line" data-s="bill">New bill</button></div><p class="soft">Rent, EMI, recharge. You will see them on Home until you mark them paid.</p><div id="mb"></div></section><section><h2>Online account</h2><p class="soft" id="acT"></p><div class="acts" style="margin-top:12px"><button class="main" id="acI" hidden>Sign in with Google</button><button class="main" id="acM" hidden>Move them online</button><button class="line" id="acO" hidden>Sign out</button></div></section><section><h2>Backup</h2><p class="soft" id="bkT"></p><div class="acts" style="margin-top:12px"><button class="line" id="bk">Save backup</button><button class="line" id="rs">Restore backup</button><input type="file" id="rf" accept=".json,application/json" hidden></div></section></div></div>
 </main>
 <style>
 nav{position:fixed;inset:auto 12px 12px;z-index:3;max-width:560px;margin:auto;background:var(--card);border-radius:20px;box-shadow:0 4px 20px #0b2a2e26;border:1px solid var(--line)}nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px}
@@ -89,21 +89,95 @@ form .lr{display:grid;grid-template-columns:minmax(0,1fr) 9em;align-items:center
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p class="soft" id="dp"></p><form id="f" novalidate><div id="ff" style="display:grid;gap:16px"></div><p id="msg" role="status"></p><div class="acts"><button class="main" id="save">Save</button><button class="line" id="more1" value="more">Add and next</button><button type="button" class="line" id="del">Delete</button><button type="button" class="line" id="x">Cancel</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" hidden>Undo</button></div>
 <script>
-// Standalone storage: entries are kept in this browser, under the key below.
+// Storage for the website. Signed out: entries stay in this browser.
+// Signed in: entries are in Firestore under users/<your id>/, with a copy on the device.
 {
-const KEY='expense-manager-data',subs=new Set();
-const load=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
-const tell=()=>subs.forEach(f=>f());
+const CFG={apiKey:'AIzaSyDr2zBGQFeY2Pj0XLwM8nngxCjQtY0rbuc',authDomain:'expense-manager-13770.firebaseapp.com',projectId:'expense-manager-13770',storageBucket:'expense-manager-13770.firebasestorage.app',messagingSenderId:'200935765194',appId:'1:200935765194:web:193745c5e9e54eb7f37033'};
+const V='https://www.gstatic.com/firebasejs/13.5.1/',KEY='expense-manager-data',ON='expense-manager-online',COLS=['expenses','limits','books','bills','goals','udhaar'];
+// ---- this browser ----
+const subs=new Set(),load=()=>JSON.parse(localStorage.getItem(KEY)||'{}'),tell=()=>subs.forEach(f=>f());
 const store=o=>{localStorage.setItem(KEY,JSON.stringify(o));tell()};
-const db={
+const local={
   collection:c=>({onSnapshot(cb,err){const f=()=>{try{cb({docs:Object.entries(load()).filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),data:()=>v}))})}catch(e){err?.(e)}};subs.add(f);setTimeout(f);return()=>subs.delete(f)}}),
   doc:p=>({async set(v){const o=load();o[p]=v;store(o)},async delete(){const o=load();delete o[p];store(o)}})
 };
+addEventListener('storage',e=>{if(e.key===KEY){tell();changed()}});
+const flag=v=>{try{v?localStorage.setItem(ON,'1'):localStorage.removeItem(ON)}catch{}};
+const flagged=()=>{try{return!!localStorage.getItem(ON)}catch{return false}};
+// ---- online ----
+let A,F,auth,fs,provider,user=null,leaving=false;
+const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
+const changed=()=>sync.onchange?.();
+const sdk=(async()=>{
+  const[a,b,c]=await Promise.all(['app','auth','firestore'].map(n=>import(V+`firebase-${n}.js`)));
+  A=b;F=c;const app=a.initializeApp(CFG);auth=b.getAuth(app);provider=new b.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+  await auth.authStateReady();user=auth.currentUser;
+  if(user)fs=F.initializeFirestore(app,{ignoreUndefinedProperties:true,localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  sync.ready=true;
+  b.onAuthStateChanged(auth,u=>{if(leaving||u?.uid===user?.uid)return;flag(!!u);location.reload()});
+})();
+sdk.catch(()=>{}).then(()=>changed());
+const col=c=>F.collection(fs,'users',user.uid,c),ref=p=>{const[c,id]=p.split('/');return F.doc(fs,'users',user.uid,c,id)};
+// ---- clear field names in the database ----
+// The app uses short names inside; the database gets the full ones below.
+const SAME={book:'bookId',cat:'categoryId',pay:'paymentMethod',at:'createdAt'};
+const NAMES={expenses:SAME,limits:{total:'totalLimit',cats:'categoryLimits'},books:{kind:'limitType',cats:'categories',at:'createdAt',archived:'isHidden'},
+  bills:{...SAME,day:'dueDay',from:'startMonth'},goals:{target:'targetAmount',by:'targetDate',adds:'deposits',at:'createdAt'},udhaar:{dir:'direction',due:'returnBy',paid:'returns',at:'createdAt'}};
+const WORDS={type:{out:'spent',in:'received'},direction:{gave:'given',took:'taken'}};
+const flip=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[b,a]));
+const isList=n=>n==='deposits'||n==='returns';
+function toDb(p,v){const c=p.split('/')[0],o={};if(c==='expenses'&&v.date)v={...v,month:v.date.slice(0,7)};
+  for(const[k,x]of Object.entries(v)){if(x===undefined)continue;const n=NAMES[c][k]||k;
+    o[n]=n==='createdAt'&&x>0?F.Timestamp.fromMillis(x):WORDS[n]?WORDS[n][x]||x:isList(n)?x.map(e=>({amount:e.a,date:e.d||''})):x}
+  return o}
+function fromDb(c,v){const back=flip(NAMES[c]),o={};
+  for(const[n,x]of Object.entries(v))o[back[n]||n]=n==='createdAt'?x?.toMillis?.()??x:WORDS[n]?flip(WORDS[n])[x]||x:isList(n)&&Array.isArray(x)?x.map(e=>({a:e.amount,d:e.date})):x;
+  return o}
+const snap=(c,s)=>({docs:s.docs.map(d=>({id:d.id,data:()=>fromDb(c,d.data())})),metadata:s.metadata});
+// A write is kept on the device at once and sent when there is internet, so the page does not wait for long.
+const quick=p=>{let late=false;p.catch(e=>{if(late)sync.onfail?.(e)});return Promise.race([p,wait(navigator.onLine?1200:60).then(()=>{late=true})])};
+const waiting={};
+const track=(c,s)=>{const w=s.metadata.hasPendingWrites;if(!!waiting[c]!==w){waiting[c]=w;changed()}};
+// Expenses load from about a year back; older ones load when a page needs them.
+const ago=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+let want=ago(12),exp=null,stop=null,turn=0;
+function listen(){const me=++turn,f=want,old=stop,q=f==='0'?col('expenses'):F.query(col('expenses'),F.where('month','>=',f));let first=true;
+  stop=F.onSnapshot(q,{includeMetadataChanges:true},s=>{if(me!==turn)return;if(first){first=false;old?.()}if(!s.metadata.fromCache||!navigator.onLine)sync.from=f;track('expenses',s);exp.cb(snap('expenses',s))},e=>{if(me===turn)exp.err?.(e)})}
+const cloud={
+  collection:c=>({onSnapshot(cb,err){if(c==='expenses'){exp={cb,err};listen();return()=>stop?.()}return F.onSnapshot(col(c),{includeMetadataChanges:true},s=>{track(c,s);cb(snap(c,s))},err)}}),
+  doc:p=>({set:v=>quick(F.setDoc(ref(p),toDb(p,v))),delete:()=>quick(F.deleteDoc(ref(p)))})
+};
+async function putAll(o){const e=Object.entries(o),all=[];for(let i=0;i<e.length;i+=400){const b=F.writeBatch(fs);e.slice(i,i+400).forEach(([p,v])=>b.set(ref(p),toDb(p,v)));all.push(b.commit())}return Promise.all(all)}
+async function dump(){const o={};await Promise.all(COLS.map(async c=>(await F.getDocs(col(c))).docs.forEach(d=>{o[c+'/'+d.id]=fromDb(c,d.data())})));return o}
+const count=o=>Object.keys(o).filter(k=>k.startsWith('expenses/')).length;
+window.sync={
+  from:'',ready:false,
+  get on(){return!!user},get email(){return user?.email||''},get pending(){return Object.values(waiting).some(Boolean)},get loading(){return!!user&&want<sync.from},
+  get left(){try{const o=load();return{all:Object.keys(o).length,expenses:count(o)}}catch{return{all:0,expenses:0}}},
+  get expired(){return sync.ready&&!user&&flagged()},
+  need(m){if(user&&exp&&m<want){want=m;listen()}},
+  async signIn(){if(!auth)throw{say:'Could not reach Google. Check your internet and refresh the page.'};
+    try{await A.signInWithPopup(auth,provider)}catch(e){const c=e?.code||'';if(/popup-closed|cancelled-popup/.test(c))throw{say:'Sign-in was closed before it finished.'};
+      throw{say:c==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.':c==='auth/unauthorized-domain'?'This web address is not in the Authorised domains list in Firebase.':c==='auth/operation-not-allowed'?'Google sign-in is not switched on in Firebase.':c==='auth/network-request-failed'||c==='auth/internal-error'?'Could not reach Google. Check your internet, or turn off Brave Shields for this page.':'Could not sign in. '+c}}},
+  async signOut(){if(sync.pending&&!await Promise.race([F.waitForPendingWrites(fs).then(()=>true),wait(6000,false)]))throw{say:'Some entries are not saved online yet. Connect to the internet first.'};
+    leaving=true;await A.signOut(auth);flag(false);try{await F.terminate(fs);await F.clearIndexedDbPersistence(fs)}catch{}location.reload()},
+  // Copies this browser's entries into the account. Anything already online is left as it is.
+  async move(){const o=load(),have=new Set();
+    try{await Promise.all(COLS.filter(c=>Object.keys(o).some(k=>k.startsWith(c+'/'))).map(async c=>(await F.getDocsFromServer(col(c))).docs.forEach(d=>have.add(c+'/'+d.id))));
+      const n=Object.fromEntries(Object.entries(o).filter(([k])=>!have.has(k)));if(!await Promise.race([putAll(n).then(()=>true),wait(30000,false)]))throw 0;
+      localStorage.setItem(KEY+'-moved',JSON.stringify({...JSON.parse(localStorage.getItem(KEY+'-moved')||'{}'),...o}));localStorage.removeItem(KEY);changed();return count(n)}
+    catch{throw{say:'Could not move them. Check your internet and try again. Nothing is lost.'}}}
+};
+addEventListener('online',changed);addEventListener('offline',changed);
+// ---- used by the app ----
 const save=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-addEventListener('storage',e=>{if(e.key===KEY)tell()});
-window.claude={use:async n=>{if(n==='downloads')return{save};if(n!=='db')return null;try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');navigator.storage?.persist?.().catch(()=>{});return db}catch{return null}}};
-window.backup={save:()=>save({filename:'expense-manager-backup.json',data:JSON.stringify({app:'expense-manager',data:load()})}),
-  async restore(file){const j=JSON.parse(await file.text());if(j.app!=='expense-manager'||!j.data||typeof j.data!=='object')throw 0;const o={};for(const[k,v]of Object.entries(j.data))if(/^(expenses|limits|books|bills|goals|udhaar)\/[\w-]+$/.test(k)&&v&&typeof v==='object')o[k]=v;store({...load(),...o});return Object.keys(o).filter(k=>k.startsWith('expenses/')).length}};
+window.claude={use:async n=>{
+  if(n==='downloads')return{save};if(n!=='db')return null;
+  if(flagged()){try{await sdk}catch{window.dbFail='Could not connect to your online expenses. Check your internet and refresh.';return null}if(user)return cloud}
+  try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');navigator.storage?.persist?.().catch(()=>{});return local}catch{return null}}};
+window.backup={save:async()=>save({filename:'expense-manager-backup.json',data:JSON.stringify({app:'expense-manager',data:user?await dump():load()})}),
+  async restore(file){const j=JSON.parse(await file.text());if(j.app!=='expense-manager'||!j.data||typeof j.data!=='object')throw 0;const o={};for(const[k,v]of Object.entries(j.data))if(/^(expenses|limits|books|bills|goals|udhaar)\/[\w-]+$/.test(k)&&v&&typeof v==='object')o[k]=v;
+    if(user)await quick(putAll(o));else store({...load(),...o});return count(o)}};
 }
 </script>
 <script>
@@ -134,7 +208,7 @@ const limId=(b,m)=>b.kind==='total'?b.id+'_all':b.id==='main'?m:b.id+'_'+m;
 function limFor(b,m){if(b.kind==='total')return raw.limits[b.id+'_all']||{total:0,cats:{}};const pre=b.id==='main'?'':b.id+'_',k=Object.keys(raw.limits).filter(x=>x.startsWith(pre)&&/^\d{4}-\d\d$/.test(x.slice(pre.length))&&x.slice(pre.length)<=m).sort().pop();return k?raw.limits[k]:{total:0,cats:{}}}
 const period=(b=B())=>b.kind==='total'?mine(b):mine(b).filter(x=>x.month===month);
 const ready=()=>got.expenses&&got.limits&&got.books&&got.bills&&got.goals&&got.udhaar;
-const due=b=>{const m=b.kind==='total'?today().slice(0,7):month;if(m>today().slice(0,7))return[];return raw.bills.filter(x=>x.book===b.id&&x.from<=m&&!raw.expenses.some(e=>e.id===`b-${x.id}-${m}`)).map(x=>({...x,m,date:m+'-'+p2(Math.min(x.day,lastDay(m)))})).sort((a,b)=>a.date.localeCompare(b.date))};
+const due=b=>{const m=b.kind==='total'?today().slice(0,7):month;if(m>today().slice(0,7)||sync.on&&(!sync.from||m<sync.from))return[];return raw.bills.filter(x=>x.book===b.id&&x.from<=m&&!raw.expenses.some(e=>e.id===`b-${x.id}-${m}`)).map(x=>({...x,m,date:m+'-'+p2(Math.min(x.day,lastDay(m)))})).sort((a,b)=>a.date.localeCompare(b.date))};
 // ---- one-line entry ----
 const KW=[['bills',/bill|rent|emi/i,'rent electricity bijli wifi internet recharge mobile gas cylinder emi maid water broadband dth insurance'],['stay',/stay|hotel/i,'hotel room hostel oyo airbnb homestay'],['fuel',/fuel|petrol/i,'petrol diesel cng fuel'],['parking',/parking|toll/i,'parking toll fastag'],['repair',/repair|service/i,'service repair puncture tyre mechanic'],
 ['groceries',/grocer|ration|stock/i,'grocery groceries milk doodh sabzi vegetables vegetable fruit fruits atta rice dal oil eggs bread kirana blinkit zepto bigbasket instamart ration sugar'],['food',/food|eating|catering/i,'chai tea coffee samosa snacks snack lunch dinner breakfast food biryani pizza burger swiggy zomato restaurant hotel dosa momo momos juice maggi thali cake icecream paan roti paratha idli vada tiffin nashta'],
@@ -195,6 +269,7 @@ function render(){
   $('sw').textContent=ok?b.name:'Expense manager';$('mon').textContent=mName(month);$('mnav').hidden=tot||view==='manage';
   $('hero').hidden=$('scene').hidden=ok&&view!=='home';$('addB').disabled=$('openLim').disabled=!ok;
   if(!ok){$('lab').textContent=fail||'Loading your expenses';return}
+  sync.need(tot||view==='history'&&$('fp').value==='a'?'0':addM(month,-6));
   const P=period(b),out=P.filter(x=>x.type!=='in'),inn=P.filter(x=>x.type==='in'),L=limFor(b,month),T=L.total||0,S=sum(out),I=sum(inn),left=T-S,over=T>0&&left<-.004,now=today();
   $('hd').className=over?'over':'';$('hbar').hidden=!T;
   $('lab').textContent=!T?(tot?'Spent so far':'Spent this month'):over?'Over limit by':'Money left';$('big').textContent=R(T?Math.abs(left):S);
@@ -214,7 +289,7 @@ function render(){
   if(view==='history'){
     const f=$('fc').value;$('fc').innerHTML=`<option value="">All categories</option><option value="income">Income</option>`+b.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');$('fc').value=f;if($('fc').selectedIndex<0)$('fc').value='';
     $('fp').hidden=tot;const h=shown(b),o=sum(h.filter(x=>x.type!=='in')),i=sum(h.filter(x=>x.type==='in'));
-    $('ht').textContent=`${h.length} entr${h.length===1?'y':'ies'}, ${R(o)} spent${i?`, ${R(i)} received`:''}`;$('csv').hidden=!dl||!h.length;
+    $('ht').textContent=`${h.length} entr${h.length===1?'y':'ies'}, ${R(o)} spent${i?`, ${R(i)} received`:''}`;if(sync.loading)$('ht').textContent+=', loading older entries';$('csv').hidden=!dl||!h.length;
     $('rows').innerHTML=h.length?byDay(h.slice(0,limit),b)+(h.length>limit?'<button class="line" id="more" style="margin-top:14px">Show more</button>':''):none('No entries match.');
   }
   if(view==='reports'){
@@ -319,8 +394,24 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[
 $('csv').onclick=async()=>{const b=B(),q=s=>'"'+String(s).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',t='\ufeffDate,Type,Category,Note,Paid with,Amount\r\n'+shown(b).reverse().map(x=>[x.date,x.type==='in'?'Received':'Spent',q(catN(b,x.cat)),q(x.note),payN[x.pay]||'',x.amount].join(',')).join('\r\n');
   try{await dl.save({filename:'expenses-'+(b.name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'tracker')+'.csv',data:t})}catch{toast('File was not saved')}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-$('bk').onclick=()=>backup.save();$('rs').onclick=()=>$('rf').click();
-$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=await backup.restore(f);toast(`Backup restored, ${n} entries`)}catch{toast('That file is not a backup from this app')}};
+// ---- online account and backup ----
+let later=false;try{later=!!sessionStorage.getItem('em-later')}catch{}
+function account(){
+  const on=sync.on,l=sync.left,n=l.expenses,w=n?`${n} expense${n===1?'':'s'}`:'Some settings',off=!navigator.onLine;
+  $('net').hidden=!(on&&(off||sync.pending)||sync.expired);$('net').textContent=sync.expired?'You are signed out. Sign in to see your online expenses.':off?'No internet. New entries will be saved online later.':'Saving online...';
+  $('acT').textContent=on?`Signed in as ${sync.email}. Your expenses are saved online and open on any phone or browser where you sign in.${l.all?` ${w} from before ${n===1||!n?'is':'are'} still only in this browser.`:''}`:'Sign in to save your expenses online. Then they open on any phone or browser, and clearing this browser will not delete them.';
+  $('acI').hidden=on;$('acO').hidden=!on;$('acM').hidden=!(on&&l.all);
+  $('bkT').textContent=on?'Your expenses are online. Save a backup about once a month, in case you delete something by mistake.':'Entries are kept only in this browser. Sign in above, or save a backup often.';
+  $('clW').hidden=on?!l.all:later&&!sync.expired;
+  $('clH').textContent=on?'Move your old entries online':'Save your expenses online';$('clT').textContent=on?`${w} from before ${n===1||!n?'is':'are'} only in this browser. Move them to your account.`:'Sign in with Google to see them on any phone or browser.';$('clB').textContent=on?'Move them online':'Sign in with Google';$('clX').hidden=on||sync.expired;
+}
+const tryIt=(f,done)=>async e=>{const t=e.currentTarget;if(t.disabled)return;t.disabled=true;try{const r=await f();if(done)toast(done(r))}catch(x){toast(x?.say||'Something went wrong. Try again.')}t.disabled=false;account()};
+const doIn=tryIt(()=>sync.signIn()),doMove=tryIt(()=>sync.move(),n=>n?`${n} expense${n===1?'':'s'} moved online`:'Everything is online');
+$('acI').onclick=doIn;$('acM').onclick=doMove;$('clB').onclick=e=>(sync.on?doMove:doIn)(e);$('acO').onclick=tryIt(()=>sync.signOut());
+$('clX').onclick=()=>{later=true;try{sessionStorage.setItem('em-later','1')}catch{}account()};
+sync.onchange=()=>{account();if(ready())render()};sync.onfail=()=>toast('An entry could not be saved online. Please add it again.');account();
+$('bk').onclick=tryIt(()=>backup.save());$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=await backup.restore(f);toast(`Backup restored, ${n} entries`)}catch{toast('That file is not a backup from this app')}account()};
 // ---- loading ----
 const isD=x=>/^\d{4}-\d\d-\d\d$/.test(x);
 const okN=x=>typeof x==='number'&&isFinite(x)&&x>=0;
@@ -336,7 +427,7 @@ async function start(s){
   render();window.claude?.use?.('downloads').then(x=>{dl=x;render()}).catch(()=>{});
   const slow=setTimeout(()=>{if(!ready()){fail='Still connecting. Check your internet connection.';render()}},10000);
   try{db=await window.claude?.use?.('db')}catch{}
-  if(!db){clearTimeout(slow);fail='This browser is blocking storage. Open the page in Chrome or Safari, not in private mode.';render();return}
+  if(!db){clearTimeout(slow);fail=window.dbFail||'This browser is blocking storage. Open the page in Chrome or Safari, not in private mode.';render();return}
   for(const c in clean)db.collection(c).onSnapshot(q=>{clean[c](q);got[c]=true;sure[c]=!q.metadata?.fromCache;if(ready())clearTimeout(slow);render()},()=>{got[c]=false;clearTimeout(slow);fail='Could not load your data. Reopen the page to try again.';render()});
 }
 const hot=window.claude?.hot;
