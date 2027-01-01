@@ -89,6 +89,7 @@ form .lr{display:grid;grid-template-columns:minmax(0,1fr) 9em;align-items:center
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p class="soft" id="dp"></p><form id="f" novalidate><div id="ff" style="display:grid;gap:16px"></div><p id="msg" role="status"></p><div class="acts"><button class="main" id="save">Save</button><button class="line" id="more1" value="more">Add and next</button><button type="button" class="line" id="del">Delete</button><button type="button" class="line" id="x">Cancel</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" hidden>Undo</button></div>
 <script>
+'use strict';
 // Storage for the website. Signed out: entries stay in this browser.
 // Signed in: entries are in Firestore under users/<your id>/, with a copy on the device.
 {
@@ -181,6 +182,7 @@ window.backup={save:async()=>save({filename:'expense-manager-backup.json',data:J
 }
 </script>
 <script>
+'use strict';
 {
 const HOME=[['food','Food'],['groceries','Grocery'],['transport','Travel'],['bills','Rent and bills'],['shopping','Shopping'],['health','Health'],['fun','Fun'],['other','Other']];
 const mk=(...n)=>[...n.map((x,i)=>['c'+i,x]),['other','Other']];
@@ -312,7 +314,7 @@ function render(){
     $('mcn').textContent=`In ${b.name}.`;$('mc').innerHTML=live(b).map(c=>`<button class="row" data-s="cat" data-id="${esc(c.id)}">${badge(b,c.id)}<span>${esc(c.name)}</span><small>Edit</small></button>`).join('');
     const bl=raw.bills.filter(x=>x.book===b.id);$('mb').innerHTML=bl.map(x=>`<button class="row" data-s="bill" data-id="${esc(x.id)}">${badge(b,x.cat)}<span>${esc(x.name)}<small>Due on day ${x.day}, ${esc(catN(b,x.cat))}</small></span><b>${R(x.amount)}</b></button>`).join('')||none('No monthly bills yet.');
   }
-  if(pend){const s=pend;pend=null;open(s.kind,s.id,s.vals);if(sheet)sheet.dt=s.dt}
+  if(pend){const s=pend;pend=null;openSheet(s.kind,s.id,s.vals);if(sheet)sheet.dt=s.dt}
 }
 let limit=100;
 function shown(b){const q=$('q').value.trim().toLowerCase(),f=$('fc').value,a=$('fp').value==='a'?mine(b):period(b);return a.filter(x=>(!f||x.cat===f)&&(!q||[x.note,catN(b,x.cat),payN[x.pay]||'',x.amount,x.date].join(' ').toLowerCase().includes(q))).sort((p,q)=>q.date.localeCompare(p.date)||q.at-p.at)}
@@ -354,7 +356,7 @@ udh(id){const x=id&&raw.udhaar.find(u=>u.id===id);if(id&&!x)return null;return{t
 ret(id){const x=raw.udhaar.find(u=>u.id===id);if(!x)return null;return{title:x.dir==='gave'?`${x.person} returned money`:`You returned money to ${x.person}`,sub:`${R(rest(x))} is left. Change the amount if it is only a part.`,save:'Save',fields:[{k:'amount',t:'money',l:'Amount returned (₹)',v:rest(x),need:1}],
   async save_(v){const u=raw.udhaar.find(u=>u.id===id)||x,l=rest(u);if(v.amount>l)throw{say:`Only ${R(l)} is left.`};await db.doc('udhaar/'+id).set({...body(u),paid:[...u.paid,{a:v.amount,d:today()}]});return[v.amount===l?'All returned':`${R(v.amount)} returned, ${R(l-v.amount)} left`,()=>db.doc('udhaar/'+id).set(body(u)).catch(()=>toast('Could not undo'))]}}},
 pick(){return{title:'Choose a book',pick:1,fields:[]}}};
-function open(kind,id,vals){
+function openSheet(kind,id,vals){
   const d=SH[kind](id);if(!d)return;sheet={kind,id,d,dt:false};
   $('dh').textContent=d.title;$('dp').textContent=d.sub||'';$('dp').hidden=!d.sub;$('msg').textContent='';$('save').textContent=d.save||'';$('save').hidden=!!d.pick;$('del').hidden=!d.del;$('del').textContent=d.delT||'Delete';$('save').disabled=$('del').disabled=false;
   $('ff').innerHTML=d.pick?active().map(b=>`<button type="button" class="line" style="text-align:start;min-height:54px;${b.id===B().id?'background:var(--act);color:var(--on)':''}" data-open="${esc(b.id)}">${esc(b.name)}</button>`).join('')+'<button type="button" class="main" style="min-height:54px" data-s="tracker">New book</button>':
@@ -368,7 +370,7 @@ function open(kind,id,vals){
 const vals=()=>Object.fromEntries(sheet.d.fields.map(f=>[f.k,f.t==='chips'?document.querySelector(`[name="v-${f.k}"]:checked`)?.value||'':$('v-'+f.k).value]));
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'err':'soft'};
 function hint(){const h=sheet?.d.live?.(vals());h?say(...h):say('')}
-async function act(fn,again){const fq=sheet?.q;$('save').disabled=$('more1').disabled=$('del').disabled=true;try{const r=await fn();if(fq)$('ql').value='';$('dlg').close();render();if(again)open('entry');toast(...r);if(again)say(r[0]+'. Ready for the next one.')}catch(e){say(e?.say||(e?.code==='quota_exceeded'?'Storage is full. Delete some old entries first.':'Could not save. Your entry is still here, so try again.'),1)}$('save').disabled=$('more1').disabled=$('del').disabled=false}
+async function act(fn,again){const fq=sheet?.q;$('save').disabled=$('more1').disabled=$('del').disabled=true;try{const r=await fn();if(fq)$('ql').value='';$('dlg').close();render();if(again)openSheet('entry');toast(...r);if(again)say(r[0]+'. Ready for the next one.')}catch(e){say(e?.say||(e?.code==='quota_exceeded'?'Storage is full. Delete some old entries first.':'Could not save. Your entry is still here, so try again.'),1)}$('save').disabled=$('more1').disabled=$('del').disabled=false}
 $('f').onsubmit=e=>{e.preventDefault();if(!sheet||sheet.d.pick||$('save').disabled)return;const v=vals();
   for(const f of sheet.d.fields){if(f.t==='money'){const n=num(v[f.k]);if(Number.isNaN(n)||f.need&&!n){say(f.need?'Enter an amount above zero, with up to two decimals.':'Use numbers only, with up to two decimals.',1);$('v-'+f.k).focus();return}v[f.k]=n}
     else if(f.t==='text'){v[f.k]=v[f.k].trim();if(f.need&&!v[f.k]){say(f.k==='person'?'Enter the person\'s name.':'Enter a name.',1);$('v-'+f.k).focus();return}}}
@@ -379,11 +381,11 @@ $('f').oninput=e=>{if(e.target.id==='v-date')sheet.dt=true;hint()};$('ql').oninp
   catch{$('ql').value=parts($('ql').value).slice(ids.length).join(', ');render();toast('Could not save. Try again.')}};
 $('del').onclick=()=>act(sheet.d.del);$('x').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{if(!$('dlg').open)sheet=null};
 $('undo').onclick=()=>{const u=undoFn;$('toast').hidden=true;u?.()};
-$('sw').onclick=()=>ready()&&open('pick');$('openLim').onclick=()=>open('limits');$('addB').onclick=()=>open('entry');
+$('sw').onclick=()=>ready()&&openSheet('pick');$('openLim').onclick=()=>openSheet('limits');$('addB').onclick=()=>openSheet('entry');
 $('prev').onclick=()=>{month=addM(month,-1);render()};$('next').onclick=()=>{month=addM(month,1);render()};
 $('all').onclick=()=>{$('q').value='';$('fc').value='';go('history')};$('q').oninput=$('fc').onchange=$('fp').onchange=()=>{limit=100;render()};
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-v],[data-e],[data-c],[data-s],[data-open],[data-pay],[data-a],[data-t],[data-day],#qe,#more');if(!t)return;const d=t.dataset;
-  if(t.id==='more'){limit+=100;render()}else if(t.id==='qe'){const x=quick()[0];if(x){open('entry',undefined,{...x,cat:x.type==='in'?'':x.cat});if(sheet){sheet.dt=true;sheet.q=true}}}else if(d.t){sub=d.t;view==='manage'?render():go('manage')}else if(d.day){day=day===d.day?'':d.day;render();document.querySelector(`[data-day="${d.day}"]`)?.focus({preventScroll:true})}else if(d.v)go(d.v);else if(d.e)open('entry',d.e);else if(d.s)open(d.s,d.id);
+  if(t.id==='more'){limit+=100;render()}else if(t.id==='qe'){const x=quick()[0];if(x){openSheet('entry',undefined,{...x,cat:x.type==='in'?'':x.cat});if(sheet){sheet.dt=true;sheet.q=true}}}else if(d.t){sub=d.t;view==='manage'?render():go('manage')}else if(d.day){day=day===d.day?'':d.day;render();document.querySelector(`[data-day="${d.day}"]`)?.focus({preventScroll:true})}else if(d.v)go(d.v);else if(d.e)openSheet('entry',d.e);else if(d.s)openSheet(d.s,d.id);
   else if(d.c){go('history');$('q').value='';$('fp').value='m';$('fc').value=d.c;render()}
   else if(d.open){const b=books().find(x=>x.id===d.open);try{if(b.archived)await saveBook(b,{archived:false})}catch(x){toast(x?.say||'Could not restore it');return}pick(b.id);$('dlg').close();$('fc').value='';go('home')}
   else if(d.a){const x=raw.expenses.find(i=>i.id===d.a);if(!x||t.disabled)return;t.disabled=true;const p='expenses/'+uid(),now=today();
